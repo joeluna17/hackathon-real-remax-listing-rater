@@ -1,26 +1,53 @@
-@import "tailwindcss";
+/*
+ * Layer order is the whole MUI + Tailwind integration.
+ *
+ * Declaring `mui` before `utilities` means an emotion-generated MUI class always loses to a
+ * Tailwind utility, regardless of specificity — so `className="mt-4"` on a <Card> just works.
+ * MUI is told to emit into this layer by `enableCssLayer` on AppRouterCacheProvider in layout.tsx.
+ *
+ * Tailwind's preflight is deliberately not imported: MUI's <CssBaseline /> is the single document
+ * reset. Running both resets means fighting over the same element defaults.
+ */
+@layer theme, base, mui, components, utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/*
+ * Mirrored from lib/theme.ts, which is mirrored from heyleo.com. See DESIGN.md before adding
+ * a new colour here — the palette is deliberately small.
+ */
+@theme {
+  --color-navy: #050e3d;
+  --color-navy-800: #1e2650;
+  --color-navy-700: #283058;
+  --color-navy-600: #373e64;
+  --color-indigo: #5e6fdf;
+  --color-indigo-dark: #4553b8;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-ink: #1d1d1d;
+  --color-slate: #3c4659;
+  --color-muted: #727272;
+
+  --color-line: #dddee4;
+  --color-line-strong: #ceced2;
+
+  --color-canvas: #f7f8fa;
+  --color-surface: #ffffff;
+
+  --color-good: #1b8a5a;
+  --color-warn: #b8860b;
+  --color-bad: #c0392b;
+
+  --radius-pill: 9999px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-canvas);
+}
+
+/* The site's signature: a deep navy panel carrying white text and outlined pill chips. */
+.navy-panel {
+  background: var(--color-navy);
+  color: #fff;
 }
