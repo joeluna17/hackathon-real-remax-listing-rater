@@ -36,18 +36,57 @@
   --color-surface: #ffffff;
 
   --color-good: #1b8a5a;
-  --color-warn: #b8860b;
+  --color-warn: #cc6055; /* MUI error.light — mirrors BRAND.warn in lib/theme.ts */
   --color-bad: #c0392b;
 
   --radius-pill: 9999px;
+
+  /* Shadows are tinted with the brand navy rather than neutral black — a grey shadow over a
+     cool-toned canvas reads as dirty. Kept low-alpha so the design stays close to flat. */
+  --shadow-card: 0 1px 2px rgba(5, 14, 61, 0.04), 0 8px 24px -6px rgba(5, 14, 61, 0.10);
+  --shadow-raised: 0 2px 4px rgba(5, 14, 61, 0.05), 0 16px 40px -8px rgba(5, 14, 61, 0.14);
+
+  --glass-fill: rgba(255, 255, 255, 0.72);
+  --glass-edge: rgba(255, 255, 255, 0.65);
+  --glass-blur: 20px;
 }
 
+/*
+ * Glass needs something behind it or it is just a flat white panel with extra GPU cost.
+ * These are two very low-alpha brand-tinted washes, fixed so they don't slide under scroll.
+ */
 body {
   background: var(--color-canvas);
+  background-image:
+    radial-gradient(1200px 800px at 8% -12%, rgba(94, 111, 223, 0.20), transparent 62%),
+    radial-gradient(1000px 700px at 102% 4%, rgba(5, 14, 61, 0.13), transparent 58%),
+    radial-gradient(900px 900px at 50% 108%, rgba(94, 111, 223, 0.13), transparent 60%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/*
+ * Frosted surface. `saturate` keeps colour behind the panel from going grey once blurred.
+ * Applied via the MuiPaper override in lib/theme.ts, not hand-applied per component.
+ */
+.glass {
+  background: var(--glass-fill);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.5);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.5);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--shadow-card);
+}
+
+/* Browsers without backdrop-filter get an opaque panel rather than an unreadable washed-out one. */
+@supports not (backdrop-filter: blur(1px)) {
+  .glass {
+    background: rgba(255, 255, 255, 0.97);
+  }
 }
 
 /* The site's signature: a deep navy panel carrying white text and outlined pill chips. */
 .navy-panel {
   background: var(--color-navy);
   color: #fff;
+  box-shadow: var(--shadow-raised);
 }

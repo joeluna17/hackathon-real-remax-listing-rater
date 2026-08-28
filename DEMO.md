@@ -28,8 +28,8 @@ year built blank. It scores in the mid-60s, which is the useful demo state: good
 agent would boost it without thinking, bad enough that the tool has something to say.
 
 **1. Open http://localhost:3000.** The URL is already in the box and "Capture before/after
-screenshots" is already checked. Say the framing before you click: *"An agent is about to spend
-budget promoting this listing. Should they?"*
+screenshots" is already checked. Say the framing before you click: _"An agent is about to spend
+budget promoting this listing. Should they?"_
 
 **2. Click "Score listing".** A live checklist replaces the button spinner, driven by an NDJSON
 stream from `/api/score` — eight stages, each one reported by the server as it actually starts and
@@ -60,11 +60,11 @@ arithmetic. Media reads "Photos (46) 21.0 / 21.0 pts", "Video 0.0 / 8.8 pts", "3
 
 **7. Ranked fixes — this is the centrepiece.** Three items, ranked:
 
-| Fix | Points | Why it ranks there |
-|---|---|---|
-| Add an Infinite Creator video | +9 | 25 media points × 0.35 weight |
-| Add a 3D or virtual tour | +5 | 15 media points × 0.35 weight |
-| Fill in year built | +4 | one of six required fields × 0.20 weight |
+| Fix                           | Points | Why it ranks there                       |
+| ----------------------------- | ------ | ---------------------------------------- |
+| Add an Infinite Creator video | +9     | 25 media points × 0.35 weight            |
+| Add a 3D or virtual tour      | +5     | 15 media points × 0.35 weight            |
+| Fill in year built            | +4     | one of six required fields × 0.20 weight |
 
 Say the part that matters: **those numbers were not written by hand.** Each fix is applied to a
 copy of the scraped facts, the listing is rescored, and the difference is the point value

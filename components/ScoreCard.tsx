@@ -1,6 +1,6 @@
 "use client";
 
-import { Chip, LinearProgress, Paper, Typography } from "@mui/material";
+import { Button, Chip, LinearProgress, Paper, Typography } from "@mui/material";
 import type { Scorecard } from "@/types";
 
 export function scoreColor(n: number): "success" | "warning" | "error" {
@@ -21,7 +21,7 @@ const SCORE_TEXT = {
   error: "text-[var(--color-bad)]",
 } as const;
 
-export default function ScoreCard({ sc }: { sc: Scorecard }) {
+export default function ScoreCard({ sc, onOpenGuide }: { sc: Scorecard; onOpenGuide?: () => void }) {
   const verdict = boostVerdict(sc.overall);
 
   return (
@@ -51,8 +51,13 @@ export default function ScoreCard({ sc }: { sc: Scorecard }) {
         </div>
       </div>
 
-      <div className="mt-5">
+      <div className="mt-5 flex flex-wrap items-center gap-3">
         <Chip label={verdict.label} color={verdict.color} className="font-semibold" />
+        {onOpenGuide && (
+          <Button size="small" variant="text" onClick={onOpenGuide} className="px-2">
+            What earns 100?
+          </Button>
+        )}
       </div>
 
       <div className="mt-6 flex flex-col gap-4">

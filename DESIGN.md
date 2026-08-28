@@ -37,7 +37,7 @@ always beats an emotion class. Never reach for `!important`.
 | `--color-canvas` | `#F7F8FA` | Page background |
 | `--color-surface` | `#FFFFFF` | Cards, inputs |
 | `--color-good` | `#1B8A5A` | Pass, earned points, positive delta |
-| `--color-warn` | `#B8860B` | Caution, partial results |
+| `--color-warn` | `#CC6055` | Caution, partial results (MUI `error.light`) |
 | `--color-bad` | `#C0392B` | Fail, missing, violations |
 
 The palette is deliberately small. Reach for an existing token before adding one; a new colour
@@ -74,11 +74,34 @@ as they update.
 Pill is the default for anything interactive or label-shaped. If you are reaching for a
 small radius on a button, you are drifting off the system.
 
-## Elevation
+## Elevation and glass
 
-**There is essentially none.** `MuiPaper` defaults to `elevation={0}` with a `1px solid #DDDEE4`
-border. Do not add `boxShadow` — depth is communicated by borders and background steps
-(`--color-canvas` behind, `--color-surface` on top).
+Surfaces are **frosted**, not flat. This is a deliberate step away from heyleo's flatness on the
+shadow side, but the translucency is faithful to it — `rgba(255,255,255,.5)` and `.9` were the
+two most common backgrounds measured on that page.
+
+`MuiPaper` applies all of this centrally. **Do not hand-apply glass to individual components** —
+change the theme so every surface stays consistent.
+
+| Token | Value | Use |
+|---|---|---|
+| `--glass-fill` | `rgba(255,255,255,0.72)` | Panel background |
+| `--glass-edge` | `rgba(255,255,255,0.65)` | Panel border |
+| `--glass-blur` | `20px` | Backdrop blur radius |
+| `--shadow-card` | navy-tinted, 8px/24px | Default card |
+| `--shadow-raised` | navy-tinted, 16px/40px | Navy panel, modals |
+
+Three rules that keep this from degrading:
+
+1. **Shadows are tinted with the brand navy**, never neutral black. A grey shadow over this
+   cool-toned canvas reads as dirty.
+2. **Glass needs something behind it.** `body` carries three low-alpha radial washes so blurred
+   panels have colour to pick up. On a plain background the blur is pure GPU cost for no effect.
+3. **Inputs and text-dense blocks stay opaque.** Reading text against a blurred backdrop is
+   measurably harder; `MuiOutlinedInput` is deliberately solid white.
+
+A `@supports not (backdrop-filter)` fallback swaps in a near-opaque panel, so unsupported
+browsers get a readable surface rather than a washed-out one.
 
 ## Component patterns
 
